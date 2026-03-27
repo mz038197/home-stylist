@@ -64,7 +64,7 @@ git commit -m "chore: scaffold monorepo and local infra"
 - Create: `apps/api/app/schemas/project.py`
 - Create: `apps/api/tests/test_schemas_project.py`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```python
 # apps/api/tests/test_schemas_project.py
@@ -90,13 +90,13 @@ def test_hotspot_rejects_bbox_out_of_range():
         )
 ```
 
-- [ ] **Step 2:** Run: `cd apps/api && pytest tests/test_schemas_project.py -v` → Expected: **FAIL**（模組不存在）
+- [x] **Step 2:** Run: `cd apps/api && pytest tests/test_schemas_project.py -v` → Expected: **FAIL**（模組不存在）
 
-- [ ] **Step 3:** 實作 `Hotspot`、`StyleVariant`、`ProjectResult`（含 `status`、`variants: list[StyleVariant]`），`bbox` 用 `tuple[float,float,float,float]` 或專用型別並驗證範圍。`object_type` 使用 **Literal / Enum** 預列與 spec §5.1 一致之枚舉（如 `sofa`、`rug`、`lamp`、`art`、`cushion`、`plant`，可依 seed 擴充）。
+- [x] **Step 3:** 實作 `Hotspot`、`StyleVariant`、`ProjectResult`（含 `status`、`variants: list[StyleVariant]`），`bbox` 用 `tuple[float,float,float,float]` 或專用型別並驗證範圍。`object_type` 使用 **Literal / Enum** 預列與 spec §5.1 一致之枚舉（如 `sofa`、`rug`、`lamp`、`art`、`cushion`、`plant`，可依 seed 擴充）。
 
-- [ ] **Step 4:** Run: `pytest tests/test_schemas_project.py -v` → Expected: **PASS**
+- [x] **Step 4:** Run: `pytest tests/test_schemas_project.py -v` → Expected: **PASS**
 
-- [ ] **Step 5:** Commit：`test(api): add schema contract for ProjectResult hotspots`
+- [x] **Step 5:** Commit：`test(api): add schema contract for ProjectResult hotspots`
 
 ---
 
