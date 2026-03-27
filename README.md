@@ -6,6 +6,7 @@
 
 - **設計規格：** [docs/superpowers/specs/2025-03-27-soft-furnishing-style-preview-design.md](docs/superpowers/specs/2025-03-27-soft-furnishing-style-preview-design.md)
 - **實作計畫：** [docs/superpowers/plans/2025-03-27-soft-furnishing-mvp.md](docs/superpowers/plans/2025-03-27-soft-furnishing-mvp.md)
+- **發版檢查：** [docs/release-checklist.md](docs/release-checklist.md)
 
 ## 專案結構
 
@@ -15,6 +16,7 @@
 | `apps/api/` | FastAPI 後端（上傳 API、projects API、生成 job） |
 | `infra/` | 本機 Docker Compose（Postgres、Redis、MinIO、Chroma） |
 | `config/` | taxonomy / style variants 設定 |
+| `scripts/` | 一鍵啟動與一鍵測試腳本 |
 
 ## Runbook
 
@@ -71,6 +73,20 @@ cd ../web
 npm run lint
 ```
 
+## 一鍵腳本（Windows PowerShell）
+
+- 一鍵啟動（會開兩個新終端分別跑 API/Web）：
+
+```powershell
+.\scripts\dev-start.ps1
+```
+
+- 一鍵測試（API pytest + Web lint）：
+
+```powershell
+.\scripts\test-all.ps1
+```
+
 ## 與 Spec 對照
 
 | Spec 節點 | 目前實作 |
@@ -81,7 +97,7 @@ npm run lint
 
 ## 已知限制（MVP）
 
-- 生成目前為 stub（固定小圖 + 熱點），未串真實影像生成供應商。
+- 生成目前為 stub（固定小圖 + 固定熱區），未串真實影像生成供應商。
 - ProductSheet 仍為輕量顯示，價格以供應商頁面為準。
 - Playwright smoke 檔已提供於 `apps/web/tests/e2e/smoke.spec.ts`，尚未納入 CI。
 
