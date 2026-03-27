@@ -1,0 +1,20 @@
+{
+  "project_id": "proj_sample_001",
+  "status": "ready",
+  "primary_style_tag": "地中海",
+  "variants": [
+    {
+      "style_id": "A",
+      "preview_image_url": "https://example.local/results/a.png?exp=3600",
+      "hotspots": [
+        {
+          "bbox": [0.1, 0.2, 0.5, 0.7],
+          "object_type": "sofa",
+          "display_name": "雙人沙發",
+          "product_id": "prod_sofa_mediterranean_1"
+        }
+      ]
+    }
+  ],
+  "error_code": null
+}
