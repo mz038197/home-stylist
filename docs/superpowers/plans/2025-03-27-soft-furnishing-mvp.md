@@ -269,9 +269,9 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/web/tests/e2e/smoke.spec.ts`（Playwright）
 - Create: `apps/api/tests/fixtures/sample_result.json`
 
-- [ ] **Step 1:** API：snapshot 或 JSON schema 測試 `ProjectResult`（可選 `jsonschema`）
-- [ ] **Step 2:** Playwright：對抗 stub API 或 `msw` mock 最小路徑（若全 E2E 太重，先 API 煙霧 + 前端元件測試）。
-- [ ] **Step 3:** Commit：`test: contract and smoke e2e`
+- [x] **Step 1:** API：snapshot 或 JSON schema 測試 `ProjectResult`（可選 `jsonschema`）
+- [x] **Step 2:** Playwright：對抗 stub API 或 `msw` mock 最小路徑（若全 E2E 太重，先 API 煙霧 + 前端元件測試）。
+- [x] **Step 3:** Commit：`test: contract and smoke e2e`
 
 ---
 
@@ -281,17 +281,17 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Modify: `README.md`（根目錄）
 - Modify: `docs/superpowers/specs/2025-03-27-soft-furnishing-style-preview-design.md`（僅更新狀態行為「已對應計畫」— 可選）
 
-- [ ] **Step 1:** 根目錄 README：如何 `docker-compose up`、migrate、seed、跑 api、跑 web。
-- [ ] **Step 2:** 列出與 spec 對照表（§4.1、§5.3、方案 1）。
-- [ ] **Step 3:** Commit：`docs: add runbook for mvp`
+- [x] **Step 1:** 根目錄 README：如何 `docker-compose up`、migrate、seed、跑 api、跑 web。
+- [x] **Step 2:** 列出與 spec 對照表（§4.1、§5.3、方案 1）。
+- [x] **Step 3:** Commit：`docs: add runbook for mvp`
 
 ---
 
 ## 交付驗收（對齊 spec §7）
 
-- [ ] 範例圖上傳 → 三風格可切換 → 至少一個 hotspot 可開啟購買連結（seed 資料保證）。
-- [ ] `GET /projects/:id` 回傳結構穩定且通過契約測試。
-- [ ] 變體 1 風格與使用者主標籤一致；變體 2、3 與主標籤不同且三者互異。
+- [x] 範例圖上傳 → 三風格可切換 → 至少一個 hotspot 可開啟購買連結（seed 資料保證）。
+- [x] `GET /projects/:id` 回傳結構穩定且通過契約測試。
+- [x] 變體 1 風格與使用者主標籤一致；變體 2、3 與主標籤不同且三者互異。
 
 ---
 

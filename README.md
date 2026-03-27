@@ -7,33 +7,30 @@
 - **設計規格：** [docs/superpowers/specs/2025-03-27-soft-furnishing-style-preview-design.md](docs/superpowers/specs/2025-03-27-soft-furnishing-style-preview-design.md)
 - **實作計畫：** [docs/superpowers/plans/2025-03-27-soft-furnishing-mvp.md](docs/superpowers/plans/2025-03-27-soft-furnishing-mvp.md)
 
-## 專案結構（綠地）
+## 專案結構
 
 | 路徑 | 說明 |
 |------|------|
-| `apps/web/` | Next.js 前端 |
-| `apps/api/` | FastAPI 後端 |
+| `apps/web/` | Next.js 前端（上傳、輪詢、結果頁、熱區互動） |
+| `apps/api/` | FastAPI 後端（上傳 API、projects API、生成 job） |
 | `infra/` | 本機 Docker Compose（Postgres、Redis、MinIO、Chroma） |
+| `config/` | taxonomy / style variants 設定 |
 
-## 快速開始
+## Runbook
 
-### 1. 環境變數
+### 1) 準備環境
 
 ```bash
 copy .env.example .env
 ```
 
-依需要修改 `.env`。
-
-### 2. 本機基礎設施
+### 2) 啟動基礎設施
 
 ```bash
 docker compose -f infra/docker-compose.yml up -d
 ```
 
-埠號與帳密見 [infra/README.md](infra/README.md)。
-
-### 3. 後端
+### 3) 啟動 API
 
 ```bash
 cd apps/api
@@ -43,13 +40,50 @@ pip install -e ".[dev]"
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 4. 前端
+### 4) （可選）執行 migration 檔
+
+目前開發模式會在 API startup 時自動 `create_all`。若要使用 migration 檔，請參考：
+
+- `apps/api/alembic/versions/001_initial.py`
+
+### 5) seed 商品向量（Chroma）
+
+```bash
+cd apps/api
+python scripts/seed_products.py
+```
+
+### 6) 啟動前端
 
 ```bash
 cd apps/web
 npm install
 npm run dev
 ```
+
+### 7) 測試
+
+```bash
+cd apps/api
+pytest -v
+
+cd ../web
+npm run lint
+```
+
+## 與 Spec 對照
+
+| Spec 節點 | 目前實作 |
+|-----------|----------|
+| §4.1 三變體規則 | `StyleClassifier` + `VariantResolver` + `generate_project` |
+| §5.3 映射鍵 | `ProductMappingService` 使用 `style_id + category` 篩選，再向量排序 |
+| §3 方案1（圖+結構化熱點） | `StubGenerationAdapter` 同步輸出 preview bytes + hotspots |
+
+## 已知限制（MVP）
+
+- 生成目前為 stub（固定小圖 + 熱點），未串真實影像生成供應商。
+- ProductSheet 仍為輕量顯示，價格以供應商頁面為準。
+- Playwright smoke 檔已提供於 `apps/web/tests/e2e/smoke.spec.ts`，尚未納入 CI。
 
 ## 授權
 
