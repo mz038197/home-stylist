@@ -107,11 +107,11 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/alembic/versions/001_initial.py`（或等同）
 - Create: `apps/api/tests/test_db_project.py`
 
-- [ ] **Step 1:** 定義 `Project` 表：`id`、`status`（**`queued` → `generating` → `ready` | `failed`**，對齊 spec §5.1）、`input_image_key`、`questionnaire_json`、`primary_style_tag`（可空直到分類完成）、`error_code`、`created_at`。REST 建立後設 `queued`；Job 開始時設 `generating`；完成設 `ready`，例外設 `failed`。
-- [ ] **Step 2:** 定義 `StyleVariantRow` 或 JSON 欄位：三筆子列或單一 `jsonb` 存三變體（MVP 可 `jsonb` 存三變體陣列以加速迭代）；**必須**能存 `preview_image_key` 與 `hotspots`。
-- [ ] **Step 3:** Alembic migration；本機 `docker-compose up` 後跑 upgrade。
-- [ ] **Step 4:** 測試：建立一筆 `Project`、寫入三變體 mock JSON、讀回。
-- [ ] **Step 5:** Commit：`feat(api): persist projects and style variants`
+- [x] **Step 1:** 定義 `Project` 表：`id`、`status`（**`queued` → `generating` → `ready` | `failed`**，對齊 spec §5.1）、`input_image_key`、`questionnaire_json`、`primary_style_tag`（可空直到分類完成）、`error_code`、`created_at`。REST 建立後設 `queued`；Job 開始時設 `generating`；完成設 `ready`，例外設 `failed`。
+- [x] **Step 2:** 定義 `StyleVariantRow` 或 JSON 欄位：三筆子列或單一 `jsonb` 存三變體（MVP 可 `jsonb` 存三變體陣列以加速迭代）；**必須**能存 `preview_image_key` 與 `hotspots`。
+- [x] **Step 3:** Alembic migration；本機 `docker-compose up` 後跑 upgrade。
+- [x] **Step 4:** 測試：建立一筆 `Project`、寫入三變體 mock JSON、讀回。
+- [x] **Step 5:** Commit：`feat(api): persist projects and style variants`
 
 ---
 
