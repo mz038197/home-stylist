@@ -122,10 +122,10 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/app/services/style_classifier.py`
 - Create: `apps/api/tests/test_style_classifier.py`
 
-- [ ] **Step 1:** `taxonomy.yaml` 至少含 5 個 canonical 標籤（含 `地中海`），每個標籤可有 `aliases` 關鍵字列表。
-- [ ] **Step 2:** MVP 分類器：規則優先（關鍵字命中）；未命中時回退 **LLM 或單一預設**（二選一寫死在設定，並在測試中固定行為）。
-- [ ] **Step 3:** 單元測試：輸入「淡淡的藍搭配皎潔的白」→ 期望 `地中海`（若規則需調整，先改 taxonomy 再測）。
-- [ ] **Step 4:** Commit：`feat(api): StyleClassifier with taxonomy yaml`
+- [x] **Step 1:** `taxonomy.yaml` 至少含 5 個 canonical 標籤（含 `地中海`），每個標籤可有 `aliases` 關鍵字列表。
+- [x] **Step 2:** MVP 分類器：規則優先（關鍵字命中）；未命中時回退 **LLM 或單一預設**（二選一寫死在設定，並在測試中固定行為）。
+- [x] **Step 3:** 單元測試：輸入「淡淡的藍搭配皎潔的白」→ 期望 `地中海`（若規則需調整，先改 taxonomy 再測）。
+- [x] **Step 4:** Commit：`feat(api): StyleClassifier with taxonomy yaml`
 
 ---
 
