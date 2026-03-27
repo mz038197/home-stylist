@@ -149,10 +149,10 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/app/routers/uploads.py`
 - Create: `apps/api/tests/test_storage.py`
 
-- [ ] **Step 1:** 封裝 boto3 相容 client：put object、presigned GET。
-- [ ] **Step 2:** `POST /api/v1/uploads`：multipart 接收檔案，驗證 MIME 與長邊，寫入 bucket，回傳 `storage_key`。
-- [ ] **Step 3:** 測試：mock S3 或使用 MinIO 本機（pytest 標記 `integration`）。
-- [ ] **Step 4:** Commit：`feat(api): image upload to object storage`
+- [x] **Step 1:** 封裝 boto3 相容 client：put object、presigned GET。
+- [x] **Step 2:** `POST /api/v1/uploads`：multipart 接收檔案，驗證 MIME 與長邊，寫入 bucket，回傳 `storage_key`。
+- [x] **Step 3:** 測試：mock S3 或使用 MinIO 本機（pytest 標記 `integration`）。
+- [x] **Step 4:** Commit：`feat(api): image upload to object storage`
 
 ---
 

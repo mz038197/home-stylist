@@ -1,0 +1,5 @@
+"""API 路由套件。"""
+
+from .uploads import router as uploads_router
+
+__all__ = ["uploads_router"]

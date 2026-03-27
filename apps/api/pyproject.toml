@@ -11,6 +11,9 @@ dependencies = [
     "sqlmodel>=0.0.22",
     "alembic>=1.14.0",
     "pyyaml>=6.0.0",
+    "boto3>=1.35.0",
+    "pillow>=10.4.0",
+    "python-multipart>=0.0.20",
 ]
 
 [project.optional-dependencies]
