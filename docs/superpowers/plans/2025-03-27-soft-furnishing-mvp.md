@@ -180,11 +180,11 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/app/services/generation/stub_adapter.py`
 - Create: `apps/api/tests/test_generation_stub.py`
 
-- [ ] **Step 1:** 介面方法：`generate_variant(original_key, style_id, room_type, budget_tier) -> GeneratedVariant`  
+- [x] **Step 1:** 介面方法：`generate_variant(original_key, style_id, room_type, budget_tier) -> GeneratedVariant`  
   `GeneratedVariant` 含：`preview_image_bytes` 或 `key`、`hotspots: list[Hotspot]`（**無** `product_id`）。
-- [ ] **Step 2:** Stub：回傳固定小圖（repo 內 fixture png）與固定 2–3 個 bbox（合法正規化）。
-- [ ] **Step 3:** 測試：stub 三呼叫產出三組互異 `style_id` 時，hotspot 結構通過 Pydantic。
-- [ ] **Step 4:** Commit：`feat(api): GenerationAdapter stub for pipeline integration`
+- [x] **Step 2:** Stub：回傳固定小圖（repo 內 fixture png）與固定 2–3 個 bbox（合法正規化）。
+- [x] **Step 3:** 測試：stub 三呼叫產出三組互異 `style_id` 時，hotspot 結構通過 Pydantic。
+- [x] **Step 4:** Commit：`feat(api): GenerationAdapter stub for pipeline integration`
 
 ---
 
