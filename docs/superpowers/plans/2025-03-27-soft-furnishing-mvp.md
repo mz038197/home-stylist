@@ -6,7 +6,7 @@
 
 **Architecture:** 單一後端 API（非同步任務）負責專案生命週期、風格分類、三變體生成（適配器可替換）、商品映射；Object Storage 存圖、Vector DB 存商品圖 embedding；前端為單頁流程 + 結果頁。MVP 先以「可替換的生成適配器 + 契約測試」降低供應商鎖定。
 
-**Tech Stack:** `Next.js`（App Router, TypeScript）、`Python 3.12` + `FastAPI`、`PostgreSQL`（專案與任務狀態）、`Redis` + `RQ` 或 `Celery`（非同步生成，可先用同步 stub 再切佇列）、`S3` 相容 API（本機 `MinIO`）、`Chroma`（向量；本機 Docker 對外 **8001**）、`Pydantic` v2（契約）、`pytest` + `Playwright`（E2E 可選）。
+**Tech Stack:** `Next.js`（App Router, TypeScript）、`Python 3.12` + `FastAPI`、`PostgreSQL`（專案與任務狀態）、`Redis` + `RQ` 或 `Celery`（非同步生成，可先用同步 stub 再切佇列）、`S3` 相容 API（本機 `MinIO`）、`Chroma`（向量；本機 Docker 對外 **8001**）、`google-genai`（Google Nano Banana Pro 合成）、`Pydantic` v2（契約）、`pytest` + `Playwright`（E2E 可選）。
 
 **Spec 依據：** `docs/superpowers/specs/2025-03-27-soft-furnishing-style-preview-design.md`
 
@@ -292,6 +292,12 @@ def test_hotspot_rejects_bbox_out_of_range():
 - [x] 範例圖上傳 → 三風格可切換 → 至少一個 hotspot 可開啟購買連結（seed 資料保證）。
 - [x] `GET /projects/:id` 回傳結構穩定且通過契約測試。
 - [x] 變體 1 風格與使用者主標籤一致；變體 2、3 與主標籤不同且三者互異。
+
+## 實作補記（落地差異）
+
+- `Task 10` 實作時新增 Google 合成步驟：`product_mapping` 後，使用 `apps/api/app/services/image_composer.py` 呼叫 Google Nano Banana Pro 生成最終預覽圖。
+- `Task 11` 的 default runner 會在有 `GOOGLE_API_KEY` 時啟用 Google 合成；未設定時退回 stub 預覽，確保開發環境可持續運作。
+- 新增環境變數：`GOOGLE_API_KEY`、`GOOGLE_IMAGE_MODEL`、`GOOGLE_API_BASE`。
 
 ---
 
