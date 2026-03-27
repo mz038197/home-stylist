@@ -241,6 +241,7 @@ def test_hotspot_rejects_bbox_out_of_range():
 - [ ] **Step 1:** 表單：檔案選擇、空間類型、預算區間、風格描述 textarea。
 - [ ] **Step 2:** 先 `POST /uploads` 取得 `key`，再 `POST /projects`。
 - [ ] **Step 3:** 導向 `/projects/[id]`。
+- [ ] **Step 3b:** 結果頁輪詢時，若 `status` 為 `queued` 或 `generating`，顯示使用者可理解的「處理中」狀態（不必暴露內部管線，對齊 spec §6）。
 - [ ] **Step 4:** Commit：`feat(web): upload and questionnaire flow`
 
 ---
