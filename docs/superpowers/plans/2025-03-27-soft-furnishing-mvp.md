@@ -165,11 +165,11 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/scripts/seed_products.py`
 - Create: `apps/api/tests/test_product_mapping_rules.py`
 
-- [ ] **Step 1:** `Product` 表或 seed JSON：`id`、`title`、`price`、`currency`、`category`（對應 `object_type`）、`style_tags[]`、`purchase_url`、`image_storage_key`。
-- [ ] **Step 2:** Embedding 適配器：可先用 **固定維度隨機向量** 的 stub（僅測試管線），介面與真實模型一致（`embed_image(bytes)`）。
-- [ ] **Step 3:** 將每張商品圖向量化後寫入 Chroma，metadata 含 `product_id`、`category`、`style_tags`。
-- [ ] **Step 4:** 測試：ingest 3 筆商品後，以 `category + style_id` filter + 向量查詢能取回預期 `product_id`。
-- [ ] **Step 5:** Commit：`feat(api): product seed and vector index ingest`
+- [x] **Step 1:** `Product` 表或 seed JSON：`id`、`title`、`price`、`currency`、`category`（對應 `object_type`）、`style_tags[]`、`purchase_url`、`image_storage_key`。
+- [x] **Step 2:** Embedding 適配器：可先用 **固定維度隨機向量** 的 stub（僅測試管線），介面與真實模型一致（`embed_image(bytes)`）。
+- [x] **Step 3:** 將每張商品圖向量化後寫入 Chroma，metadata 含 `product_id`、`category`、`style_tags`。
+- [x] **Step 4:** 測試：ingest 3 筆商品後，以 `category + style_id` filter + 向量查詢能取回預期 `product_id`。
+- [x] **Step 5:** Commit：`feat(api): product seed and vector index ingest`
 
 ---
 

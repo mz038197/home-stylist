@@ -14,6 +14,7 @@ dependencies = [
     "boto3>=1.35.0",
     "pillow>=10.4.0",
     "python-multipart>=0.0.20",
+    "chromadb>=0.5.20",
 ]
 
 [project.optional-dependencies]
