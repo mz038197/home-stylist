@@ -6,7 +6,7 @@
 
 **Architecture:** 單一後端 API（非同步任務）負責專案生命週期、風格分類、三變體生成（適配器可替換）、商品映射；Object Storage 存圖、Vector DB 存商品圖 embedding；前端為單頁流程 + 結果頁。MVP 先以「可替換的生成適配器 + 契約測試」降低供應商鎖定。
 
-**Tech Stack:** `Next.js`（App Router, TypeScript）、`Python 3.12` + `FastAPI`、`PostgreSQL`（專案與任務狀態）、`Redis` + `RQ` 或 `Celery`（非同步生成，可先用同步 stub 再切佇列）、`S3` 相容 API（本機 `MinIO`）、`Qdrant` 或 `Chroma`（向量）、`Pydantic` v2（契約）、`pytest` + `Playwright`（E2E 可選）。
+**Tech Stack:** `Next.js`（App Router, TypeScript）、`Python 3.12` + `FastAPI`、`PostgreSQL`（專案與任務狀態）、`Redis` + `RQ` 或 `Celery`（非同步生成，可先用同步 stub 再切佇列）、`S3` 相容 API（本機 `MinIO`）、`Chroma`（向量；本機 Docker 對外 **8001**）、`Pydantic` v2（契約）、`pytest` + `Playwright`（E2E 可選）。
 
 **Spec 依據：** `docs/superpowers/specs/2025-03-27-soft-furnishing-style-preview-design.md`
 
@@ -32,7 +32,7 @@
 | `apps/api/app/jobs/` | 產生管線 orchestration |
 | `packages/shared/` | 可選：共用 TypeScript 型別或 OpenAPI 產生物 |
 | `config/taxonomy.yaml` | 風格標籤清單與同義詞（供分類與驗證） |
-| `infra/docker-compose.yml` | Postgres、Redis、MinIO、Qdrant（本機） |
+| `infra/docker-compose.yml` | Postgres、Redis、MinIO、Chroma（本機） |
 | `docs/superpowers/specs/` | 已存在之設計 spec |
 
 ---
@@ -45,10 +45,10 @@
 - Create: `apps/web/package.json`、`apps/web/README.md`
 - Create: `.env.example`（根目錄，統一變數名稱）
 
-- [x] **Step 1:** 新增 `docker-compose`：Postgres、Redis、MinIO、Qdrant；文件化埠號與預設 bucket。
+- [x] **Step 1:** 新增 `docker-compose`：Postgres、Redis、MinIO、Chroma；文件化埠號與預設 bucket。
 - [x] **Step 2:** 初始化 `apps/api`（FastAPI、`uv` 或 `poetry`、ruff、pytest）。
 - [x] **Step 3:** 初始化 `apps/web`（Next.js、ESLint、Prettier）。
-- [x] **Step 4:** 根目錄 `.env.example`：`DATABASE_URL`、`REDIS_URL`、`S3_*`、`QDRANT_*`、`NEXT_PUBLIC_API_URL`。
+- [x] **Step 4:** 根目錄 `.env.example`：`DATABASE_URL`、`REDIS_URL`、`S3_*`、`CHROMA_*`、`NEXT_PUBLIC_API_URL`。
 - [x] **Step 5:** Commit：`chore: scaffold monorepo and local infra`
 
 ```bash
@@ -167,7 +167,7 @@ def test_hotspot_rejects_bbox_out_of_range():
 
 - [ ] **Step 1:** `Product` 表或 seed JSON：`id`、`title`、`price`、`currency`、`category`（對應 `object_type`）、`style_tags[]`、`purchase_url`、`image_storage_key`。
 - [ ] **Step 2:** Embedding 適配器：可先用 **固定維度隨機向量** 的 stub（僅測試管線），介面與真實模型一致（`embed_image(bytes)`）。
-- [ ] **Step 3:** 將每張商品圖向量化後寫入 Qdrant/Chroma，metadata 含 `product_id`、`category`、`style_tags`。
+- [ ] **Step 3:** 將每張商品圖向量化後寫入 Chroma，metadata 含 `product_id`、`category`、`style_tags`。
 - [ ] **Step 4:** 測試：ingest 3 筆商品後，以 `category + style_id` filter + 向量查詢能取回預期 `product_id`。
 - [ ] **Step 5:** Commit：`feat(api): product seed and vector index ingest`
 

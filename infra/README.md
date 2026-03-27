@@ -8,8 +8,7 @@
 | Redis | 6379 | 佇列／快取（後續背景任務） |
 | MinIO API | 9000 | S3 相容 API |
 | MinIO Console | 9001 | 網頁管理；預設帳密見 compose |
-| Qdrant HTTP | 6333 | 向量庫 REST API |
-| Qdrant gRPC | 6334 | 可選 |
+| Chroma HTTP | 8001 | 向量庫（容器內 8000，對應本機 **8001**，避免與 API 8000 衝突） |
 
 ## 預設 Bucket
 

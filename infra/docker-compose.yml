@@ -1,4 +1,4 @@
-# 本機開發用：Postgres、Redis、MinIO (S3 相容)、Qdrant
+# 本機開發用：Postgres、Redis、MinIO (S3 相容)、Chroma
 # 啟動：docker compose -f infra/docker-compose.yml up -d
 # 埠號見下方各服務
 
@@ -51,16 +51,18 @@ services:
       exit 0;
       "
 
-  qdrant:
-    image: qdrant/qdrant:latest
+  # Chroma 容器內預設 HTTP 8000；對應本機 8001，避免與 FastAPI 本機 8000 衝突
+  chroma:
+    image: chromadb/chroma:latest
     ports:
-      - "6333:6333"
-      - "6334:6334"
+      - "8001:8000"
     volumes:
-      - qdrant_data:/qdrant/storage
+      - chroma_data:/chroma/chroma
+    environment:
+      ANONYMIZED_TELEMETRY: "false"
 
 volumes:
   postgres_data:
   redis_data:
   minio_data:
-  qdrant_data:
+  chroma_data:

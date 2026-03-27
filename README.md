@@ -13,7 +13,7 @@
 |------|------|
 | `apps/web/` | Next.js 前端 |
 | `apps/api/` | FastAPI 後端 |
-| `infra/` | 本機 Docker Compose（Postgres、Redis、MinIO、Qdrant） |
+| `infra/` | 本機 Docker Compose（Postgres、Redis、MinIO、Chroma） |
 
 ## 快速開始
 
