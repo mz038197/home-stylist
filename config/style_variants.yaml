@@ -1,0 +1,11 @@
+variants:
+  - primary: "地中海"
+    alternatives: ["現代簡約", "侘寂"]
+  - primary: "現代簡約"
+    alternatives: ["北歐", "地中海"]
+  - primary: "侘寂"
+    alternatives: ["北歐", "現代簡約"]
+  - primary: "北歐"
+    alternatives: ["現代簡約", "侘寂"]
+  - primary: "工業"
+    alternatives: ["現代簡約", "北歐"]

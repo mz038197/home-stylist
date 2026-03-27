@@ -136,9 +136,9 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/app/services/variant_resolver.py`
 - Create: `apps/api/tests/test_variant_resolver.py`
 
-- [ ] **Step 1:** 設定檔格式：`primary: 地中海` → `alternatives: [現代簡約, 侘寂]`（範例）；Resolver 輸出 `tuple[3]` 且 **三者互異**。
-- [ ] **Step 2:** 變體 1 = 主標籤；變體 2、3 從設定檔讀取；若主標籤無對應列 → **明確錯誤**（測試期望 `VariantResolutionError`）。
-- [ ] **Step 3:** Commit：`feat(api): resolve three distinct style variants from config`
+- [x] **Step 1:** 設定檔格式：`primary: 地中海` → `alternatives: [現代簡約, 侘寂]`（範例）；Resolver 輸出 `tuple[3]` 且 **三者互異**。
+- [x] **Step 2:** 變體 1 = 主標籤；變體 2、3 從設定檔讀取；若主標籤無對應列 → **明確錯誤**（測試期望 `VariantResolutionError`）。
+- [x] **Step 3:** Commit：`feat(api): resolve three distinct style variants from config`
 
 ---
 
