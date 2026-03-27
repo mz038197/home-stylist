@@ -1,0 +1,31 @@
+# 環境與密鑰
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+
+# Superpowers / brainstorming 本機檔案
+.superpowers/
+
+# OS
+.DS_Store
+Thumbs.db

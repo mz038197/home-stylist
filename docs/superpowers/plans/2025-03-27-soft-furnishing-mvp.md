@@ -45,11 +45,11 @@
 - Create: `apps/web/package.json`、`apps/web/README.md`
 - Create: `.env.example`（根目錄，統一變數名稱）
 
-- [ ] **Step 1:** 新增 `docker-compose`：Postgres、Redis、MinIO、Qdrant；文件化埠號與預設 bucket。
-- [ ] **Step 2:** 初始化 `apps/api`（FastAPI、`uv` 或 `poetry`、ruff、pytest）。
-- [ ] **Step 3:** 初始化 `apps/web`（Next.js、ESLint、Prettier）。
-- [ ] **Step 4:** 根目錄 `.env.example`：`DATABASE_URL`、`REDIS_URL`、`S3_*`、`QDRANT_*`、`NEXT_PUBLIC_API_URL`。
-- [ ] **Step 5:** Commit：`chore: scaffold monorepo and local infra`
+- [x] **Step 1:** 新增 `docker-compose`：Postgres、Redis、MinIO、Qdrant；文件化埠號與預設 bucket。
+- [x] **Step 2:** 初始化 `apps/api`（FastAPI、`uv` 或 `poetry`、ruff、pytest）。
+- [x] **Step 3:** 初始化 `apps/web`（Next.js、ESLint、Prettier）。
+- [x] **Step 4:** 根目錄 `.env.example`：`DATABASE_URL`、`REDIS_URL`、`S3_*`、`QDRANT_*`、`NEXT_PUBLIC_API_URL`。
+- [x] **Step 5:** Commit：`chore: scaffold monorepo and local infra`
 
 ```bash
 git add infra apps .env.example
