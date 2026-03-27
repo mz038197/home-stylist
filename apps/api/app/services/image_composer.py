@@ -1,4 +1,4 @@
-"""Google Nano Banana Pro 合成服務。"""
+"""Google Nano Banana Pro 合成服務（官方 SDK）。"""
 
 from __future__ import annotations
 
@@ -6,7 +6,8 @@ import base64
 import os
 from dataclasses import dataclass
 
-import httpx
+from google import genai
+from google.genai import types as genai_types
 
 from app.models.product import Product
 
@@ -19,7 +20,7 @@ class ComposeRequest:
 
 
 class GoogleNanoBananaComposer:
-    """呼叫 Google 影像模型，將商品合成到原始空間照。"""
+    """使用官方 Google SDK，將商品合成到原始空間照。"""
 
     def __init__(
         self,
@@ -39,36 +40,32 @@ class GoogleNanoBananaComposer:
         if not self.api_key:
             raise RuntimeError("GOOGLE_API_KEY is required for image composition")
 
-        endpoint = f"{self.api_base}/models/{self.model}:generateContent?key={self.api_key}"
+        client = genai.Client(api_key=self.api_key, http_options={"base_url": self.api_base})
         prompt = self._build_prompt(request.style_id, request.products)
-        image_b64 = base64.b64encode(request.original_image_bytes).decode("utf-8")
-
-        payload = {
-            "contents": [
-                {
-                    "parts": [
-                        {"text": prompt},
-                        {
-                            "inline_data": {
-                                "mime_type": "image/png",
-                                "data": image_b64,
-                            }
-                        },
-                    ]
-                }
-            ]
-        }
-
-        with httpx.Client(timeout=60.0) as client:
-            response = client.post(endpoint, json=payload)
-            response.raise_for_status()
-            data = response.json()
+        response = client.models.generate_content(
+            model=self.model,
+            contents=[
+                prompt,
+                genai_types.Part.from_bytes(
+                    data=request.original_image_bytes,
+                    mime_type="image/png",
+                ),
+            ],
+            config=genai_types.GenerateContentConfig(response_modalities=["IMAGE"]),
+        )
 
         try:
-            candidates = data["candidates"]
-            parts = candidates[0]["content"]["parts"]
-            inline = next(p["inline_data"] for p in parts if "inline_data" in p)
-            return base64.b64decode(inline["data"])
+            for candidate in response.candidates or []:
+                for part in candidate.content.parts or []:
+                    inline = getattr(part, "inline_data", None)
+                    if not inline:
+                        continue
+                    data = inline.data
+                    if isinstance(data, bytes):
+                        return data
+                    if isinstance(data, str):
+                        return base64.b64decode(data)
+            raise RuntimeError("no inline image returned from Google model")
         except Exception as exc:  # pragma: no cover
             raise RuntimeError("Google image composition response parse failed") from exc
 

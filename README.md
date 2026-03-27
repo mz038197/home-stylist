@@ -81,6 +81,7 @@ npm run lint
 - `GOOGLE_IMAGE_MODEL`（預設 `nano-banana-pro`）
 - `GOOGLE_API_BASE`（預設 Google Generative Language API）
 
+後端已改用 **官方 Google SDK（`google-genai`）** 呼叫影像模型。  
 未設定 `GOOGLE_API_KEY` 時，系統會退回 stub 生成圖，不會呼叫 Google 合成。
 
 ## 一鍵腳本（Windows PowerShell）
