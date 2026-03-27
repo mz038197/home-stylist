@@ -223,11 +223,11 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/app/main.py`
 - Create: `apps/api/tests/test_api_projects.py`
 
-- [ ] **Step 1:** `POST /api/v1/projects`：body 含 `upload_key`、問答 JSON；建立 `Project` `queued`；enqueue job（或同步呼叫 stub 於 MVP）；Job 起動即轉 `generating`。
-- [ ] **Step 2:** `GET /api/v1/projects/{id}`：回傳狀態與完成時的 `ProjectResult`（presigned 圖 URL）。
-- [ ] **Step 2b:** `POST /api/v1/projects/{id}/retry`（或 `POST .../regenerate`）：僅當 `failed`（或可選 `ready` 強制重跑，MVP 建議 **僅 failed**）；重用同一 `input_image_key` 與問答，重設 `queued`/`generating` 並重新 enqueue（對齊 spec §5.4「保留輸入、支援重試」）。
-- [ ] **Step 3:** httpx 測試：建立 → 輪詢直到 `ready`（stub 快速）；另測 **failed → retry → ready**。
-- [ ] **Step 4:** Commit：`feat(api): projects create and poll endpoints`
+- [x] **Step 1:** `POST /api/v1/projects`：body 含 `upload_key`、問答 JSON；建立 `Project` `queued`；enqueue job（或同步呼叫 stub 於 MVP）；Job 起動即轉 `generating`。
+- [x] **Step 2:** `GET /api/v1/projects/{id}`：回傳狀態與完成時的 `ProjectResult`（presigned 圖 URL）。
+- [x] **Step 2b:** `POST /api/v1/projects/{id}/retry`（或 `POST .../regenerate`）：僅當 `failed`（或可選 `ready` 強制重跑，MVP 建議 **僅 failed**）；重用同一 `input_image_key` 與問答，重設 `queued`/`generating` 並重新 enqueue（對齊 spec §5.4「保留輸入、支援重試」）。
+- [x] **Step 3:** httpx 測試：建立 → 輪詢直到 `ready`（stub 快速）；另測 **failed → retry → ready**。
+- [x] **Step 4:** Commit：`feat(api): projects create and poll endpoints`
 
 ---
 
