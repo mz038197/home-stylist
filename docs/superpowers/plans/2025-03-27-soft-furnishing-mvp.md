@@ -194,11 +194,11 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/app/services/product_mapping.py`
 - Modify: `apps/api/tests/test_product_mapping_rules.py`
 
-- [ ] **Step 1:** 對每個 `Hotspot` + 所屬 `StyleVariant.style_id`：`filter` by `category==object_type` 且 `style_id in product.style_tags`。
-- [ ] **Step 2:** 候選為空：記錄 metric，`product_id=None`（對齊 spec §5.4）。
-- [ ] **Step 3:** 候選非空：對 hotspot 裁切區域若 stub 無裁切，則用 **商品圖 embedding 與隨機 tie-break** 或「第一筆候選」**僅限測試**；文件註明正式環境改為裁切區 embedding。
-- [ ] **Step 4:** 測試：兩個商品同風格同類別時向量精排選定 id；無候選時 `None`。
-- [ ] **Step 5:** Commit：`feat(api): product mapping rule filter and vector rerank`
+- [x] **Step 1:** 對每個 `Hotspot` + 所屬 `StyleVariant.style_id`：`filter` by `category==object_type` 且 `style_id in product.style_tags`。
+- [x] **Step 2:** 候選為空：記錄 metric，`product_id=None`（對齊 spec §5.4）。
+- [x] **Step 3:** 候選非空：對 hotspot 裁切區域若 stub 無裁切，則用 **商品圖 embedding 與隨機 tie-break** 或「第一筆候選」**僅限測試**；文件註明正式環境改為裁切區 embedding。
+- [x] **Step 4:** 測試：兩個商品同風格同類別時向量精排選定 id；無候選時 `None`。
+- [x] **Step 5:** Commit：`feat(api): product mapping rule filter and vector rerank`
 
 ---
 
