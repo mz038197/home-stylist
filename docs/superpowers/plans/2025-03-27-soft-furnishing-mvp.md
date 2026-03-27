@@ -208,11 +208,11 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/api/app/jobs/generate_project.py`
 - Create: `apps/api/tests/test_job_generate_project.py`
 
-- [ ] **Step 1:** 流程：載入 `Project` → `StyleClassifier` → `VariantResolver` → 迴圈三 `style_id` 呼叫 `GenerationAdapter` → 上傳 `preview` 至 Storage → `product_mapping` 填 `product_id` → 寫入 DB → `status=ready`。
-- [ ] **Step 2:** 失敗：分類失敗、變體解析失敗、單一變體生成例外 → `failed` + `error_code`。**保留** `input_image_key` 與問答，不重刪上傳檔（對齊 spec §5.4）。
-- [ ] **Step 2b（部分成功）：** 若某變體生成成功但 `hotspots` 為空或部分缺漏：該變體仍入列，`hotspots` 可為空陣列；僅在 **三變體皆失敗** 或 **不可恢復錯誤** 時整筆 `failed`（界線寫入程式註解與測試）。
-- [ ] **Step 3:** 測試：mock storage 與 adapter，斷言最終 JSON 結構與 `ready`；另測 `generating` 狀態曾出現（或透過查詢模擬）。
-- [ ] **Step 4:** Commit：`feat(api): end-to-end generate_project job`
+- [x] **Step 1:** 流程：載入 `Project` → `StyleClassifier` → `VariantResolver` → 迴圈三 `style_id` 呼叫 `GenerationAdapter` → 上傳 `preview` 至 Storage → `product_mapping` 填 `product_id` → 寫入 DB → `status=ready`。
+- [x] **Step 2:** 失敗：分類失敗、變體解析失敗、單一變體生成例外 → `failed` + `error_code`。**保留** `input_image_key` 與問答，不重刪上傳檔（對齊 spec §5.4）。
+- [x] **Step 2b（部分成功）：** 若某變體生成成功但 `hotspots` 為空或部分缺漏：該變體仍入列，`hotspots` 可為空陣列；僅在 **三變體皆失敗** 或 **不可恢復錯誤** 時整筆 `failed`（界線寫入程式註解與測試）。
+- [x] **Step 3:** 測試：mock storage 與 adapter，斷言最終 JSON 結構與 `ready`；另測 `generating` 狀態曾出現（或透過查詢模擬）。
+- [x] **Step 4:** Commit：`feat(api): end-to-end generate_project job`
 
 ---
 
