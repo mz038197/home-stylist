@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any, Callable
 
@@ -15,6 +16,7 @@ from app.models.product import Product
 from app.models.project import Project, ProjectStatus
 from app.services.embeddings import StubImageEmbedder
 from app.services.generation.stub_adapter import StubGenerationAdapter
+from app.services.image_composer import GoogleNanoBananaComposer
 from app.services.product_mapping import ProductMappingService
 from app.services.storage import StorageClient, build_storage_client
 from app.services.style_classifier import StyleClassifier
@@ -99,6 +101,7 @@ def _default_runner(session: Session, project_id: str, storage: StorageClient) -
     resolver = VariantResolver(STYLE_VARIANTS_PATH)
     generator = StubGenerationAdapter()
     mapper = _build_mapper(_build_default_products())
+    composer = GoogleNanoBananaComposer() if os.getenv("GOOGLE_API_KEY") else None
     return generate_project(
         session=session,
         project_id=project_id,
@@ -107,6 +110,7 @@ def _default_runner(session: Session, project_id: str, storage: StorageClient) -
         generator=generator,
         mapper=mapper,
         storage=storage,
+        composer=composer,
     )
 
 

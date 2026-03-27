@@ -73,6 +73,16 @@ cd ../web
 npm run lint
 ```
 
+### Google 影像合成設定
+
+若要啟用「商品合成到空間照」流程，請在 `.env` 設定：
+
+- `GOOGLE_API_KEY`
+- `GOOGLE_IMAGE_MODEL`（預設 `nano-banana-pro`）
+- `GOOGLE_API_BASE`（預設 Google Generative Language API）
+
+未設定 `GOOGLE_API_KEY` 時，系統會退回 stub 生成圖，不會呼叫 Google 合成。
+
 ## 一鍵腳本（Windows PowerShell）
 
 - 一鍵啟動（會開兩個新終端分別跑 API/Web）：

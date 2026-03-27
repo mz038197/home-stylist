@@ -28,6 +28,10 @@ class FakeStorage:
     def create_presigned_get_url(self, key: str, expires_in: int = 3600) -> str:
         return f"https://example.local/{key}?exp={expires_in}"
 
+    def get_object_bytes(self, key: str) -> bytes:
+        _ = key
+        return b"original-image-bytes"
+
 
 def _session_override() -> Generator[Session, None, None]:
     with Session(TEST_ENGINE) as session:

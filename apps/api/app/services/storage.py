@@ -37,6 +37,11 @@ class StorageClient:
             ContentType=content_type,
         )
 
+    def get_object_bytes(self, key: str) -> bytes:
+        response = self._client.get_object(Bucket=self.bucket_name, Key=key)
+        body = response["Body"].read()
+        return body
+
     def create_presigned_get_url(self, key: str, expires_in: int = 3600) -> str:
         return self._client.generate_presigned_url(
             "get_object",

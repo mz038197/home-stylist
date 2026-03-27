@@ -61,6 +61,10 @@ class FakeStorage:
         _ = (content, content_type)
         self.saved.append(key)
 
+    def get_object_bytes(self, key: str) -> bytes:
+        _ = key
+        return b"original-image-bytes"
+
 
 def _build_mapping_service() -> ProductMappingService:
     store = InMemoryVectorStore()

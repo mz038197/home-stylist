@@ -27,6 +27,10 @@ class ProductMappingService:
         self._vector_store = vector_store
         self.no_candidate_count = 0
 
+    @property
+    def products(self) -> list[Product]:
+        return self._products
+
     def map_hotspot(
         self,
         *,

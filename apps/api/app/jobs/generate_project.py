@@ -9,6 +9,7 @@ from sqlmodel import Session
 from app.models.project import Project, ProjectStatus
 from app.services.embeddings import StubImageEmbedder
 from app.services.generation.base import GenerationAdapter
+from app.services.image_composer import ComposeRequest, GoogleNanoBananaComposer
 from app.services.product_mapping import ProductMappingService
 from app.services.storage import StorageClient
 from app.services.style_classifier import StyleClassifier
@@ -24,6 +25,7 @@ def generate_project(
     generator: GenerationAdapter,
     mapper: ProductMappingService,
     storage: StorageClient,
+    composer: GoogleNanoBananaComposer | None = None,
     on_status_change: Callable[[ProjectStatus], None] | None = None,
 ) -> Project:
     """執行單一 Project 生成流程。"""
@@ -43,6 +45,7 @@ def generate_project(
         style_description = str(project.questionnaire_json.get("style_description", ""))
         room_type = str(project.questionnaire_json.get("room_type", "unknown"))
         budget_tier = str(project.questionnaire_json.get("budget_tier", "unknown"))
+        original_image_bytes = storage.get_object_bytes(project.input_image_key)
 
         primary_style = classifier.classify(style_description)
         style_ids = resolver.resolve(primary_style)
@@ -63,14 +66,8 @@ def generate_project(
                     budget_tier=budget_tier,
                 )
 
-                preview_key = f"results/{project.id}/{style_id}.png"
-                storage.put_object(
-                    key=preview_key,
-                    content=generated.preview_image_bytes,
-                    content_type="image/png",
-                )
-
                 hotspot_rows: list[dict] = []
+                selected_product_ids: set[str] = set()
                 for hotspot in generated.hotspots:
                     query_embedding = StubImageEmbedder().embed_image(
                         hotspot.display_name.encode("utf-8")
@@ -88,6 +85,28 @@ def generate_project(
                             "product_id": mapped.product_id,
                         }
                     )
+                    if mapped.product_id:
+                        selected_product_ids.add(mapped.product_id)
+
+                preview_bytes = generated.preview_image_bytes
+                if composer is not None and selected_product_ids:
+                    selected_products = [
+                        product for product in mapper.products if product.id in selected_product_ids
+                    ]
+                    preview_bytes = composer.compose(
+                        ComposeRequest(
+                            original_image_bytes=original_image_bytes,
+                            style_id=style_id,
+                            products=selected_products,
+                        )
+                    )
+
+                preview_key = f"results/{project.id}/{style_id}.png"
+                storage.put_object(
+                    key=preview_key,
+                    content=preview_bytes,
+                    content_type="image/png",
+                )
 
                 variants_json.append(
                     {
