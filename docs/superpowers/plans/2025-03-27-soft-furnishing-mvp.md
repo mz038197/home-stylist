@@ -238,11 +238,11 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/web/lib/api.ts`
 - Create: `apps/web/components/QuestionnaireForm.tsx`
 
-- [ ] **Step 1:** 表單：檔案選擇、空間類型、預算區間、風格描述 textarea。
-- [ ] **Step 2:** 先 `POST /uploads` 取得 `key`，再 `POST /projects`。
-- [ ] **Step 3:** 導向 `/projects/[id]`。
-- [ ] **Step 3b:** 結果頁輪詢時，若 `status` 為 `queued` 或 `generating`，顯示使用者可理解的「處理中」狀態（不必暴露內部管線，對齊 spec §6）。
-- [ ] **Step 4:** Commit：`feat(web): upload and questionnaire flow`
+- [x] **Step 1:** 表單：檔案選擇、空間類型、預算區間、風格描述 textarea。
+- [x] **Step 2:** 先 `POST /uploads` 取得 `key`，再 `POST /projects`。
+- [x] **Step 3:** 導向 `/projects/[id]`。
+- [x] **Step 3b:** 結果頁輪詢時，若 `status` 為 `queued` 或 `generating`，顯示使用者可理解的「處理中」狀態（不必暴露內部管線，對齊 spec §6）。
+- [x] **Step 4:** Commit：`feat(web): upload and questionnaire flow`
 
 ---
 
@@ -254,12 +254,12 @@ def test_hotspot_rejects_bbox_out_of_range():
 - Create: `apps/web/components/HotspotOverlay.tsx`
 - Create: `apps/web/components/ProductSheet.tsx`
 
-- [ ] **Step 1:** 輪詢 `GET /projects/:id` 直到 `ready` 或 `failed`。
-- [ ] **Step 2:** 三 tab 切換 `StyleVariant`；預設選中 index 0（變體 1）。
-- [ ] **Step 3:** 以 `bbox` 正規化座標在 `<img>` 上疊 `absolute` div；RWD 用 `ResizeObserver` 同步縮放。
-- [ ] **Step 3b（熱區重疊，MVP 定案）：** 若多個 hotspot 的螢幕矩形重疊，點擊該像素時開啟 **小清單**（Popover）列出重疊項目，使用者再選一項開 Sheet（對齊 spec §6「點擊後清單選擇」）；不重疊則直接開 Sheet。
-- [ ] **Step 4:** 點擊 hotspot → Sheet 顯示名稱、價格、風格標籤、購買按鈕（`product_id` 空則隱藏購買）。
-- [ ] **Step 5:** Commit：`feat(web): result viewer with hotspots and product sheet`
+- [x] **Step 1:** 輪詢 `GET /projects/:id` 直到 `ready` 或 `failed`。
+- [x] **Step 2:** 三 tab 切換 `StyleVariant`；預設選中 index 0（變體 1）。
+- [x] **Step 3:** 以 `bbox` 正規化座標在 `<img>` 上疊 `absolute` div；RWD 用 `ResizeObserver` 同步縮放。
+- [x] **Step 3b（熱區重疊，MVP 定案）：** 若多個 hotspot 的螢幕矩形重疊，點擊該像素時開啟 **小清單**（Popover）列出重疊項目，使用者再選一項開 Sheet（對齊 spec §6「點擊後清單選擇」）；不重疊則直接開 Sheet。
+- [x] **Step 4:** 點擊 hotspot → Sheet 顯示名稱、價格、風格標籤、購買按鈕（`product_id` 空則隱藏購買）。
+- [x] **Step 5:** Commit：`feat(web): result viewer with hotspots and product sheet`
 
 ---
 
